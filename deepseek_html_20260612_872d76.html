@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArenaX - India's Ultimate Esports Arena</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Swiper.js CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-bg: #0F172A;
+            --secondary-bg: #1E293B;
+            --text-primary: #E2E8F0;
+            --text-secondary: #94A3B8;
+            --accent-color: #FACC15;
+            --border-color: #334155;
+            --font-poppins: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-poppins);
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+            padding-bottom: 0;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: var(--text-primary) !important;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar .navbar-brand img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 0 16px rgba(250, 204, 21, 0.3);
+        }
+
+        .navbar .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 16px !important;
+            transition: color 0.25s ease;
+            position: relative;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: var(--text-primary) !important;
+        }
+
+        .navbar .nav-link:hover::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 16px;
+            right: 16px;
+            height: 2px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .dropdown-menu {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 8px 0;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .dropdown-menu .dropdown-item {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 10px 20px;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu .dropdown-item:hover {
+            background: rgba(250, 204, 21, 0.08);
+            color: var(--accent-color);
+        }
+
+        .btn-download-nav {
+            background: var(--accent-color);
+            color: #0F172A;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: none;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            box-shadow: 0 4px 18px rgba(250, 204, 21, 0.35);
+        }
+
+        .btn-download-nav:hover {
+            background: #fde047;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(250, 204, 21, 0.5);
+            color: #0F172A;
+        }
+
+        .navbar-toggler {
+            border: 1px solid var(--border-color);
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23E2E8F0' stroke-width='2.5' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+        }
+
+        /* ---------- HERO SECTION ---------- */
+        .hero-section {
+            padding: 70px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-headline {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 18px;
+            letter-spacing: -1px;
+        }
+
+        .hero-headline .highlight {
+            color: var(--accent-color);
+            position: relative;
+        }
+
+        .hero-lead {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .btn-hero-primary {
+            background: var(--accent-color);
+            color: #0F172A;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 14px 36px;
+            border-radius: 50px;
+            border: none;
+            transition: all 0.3s ease;
+            letter-spacing: 0.4px;
+            box-shadow: 0 6px 24px rgba(250, 204, 21, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-hero-primary:hover {
+            background: #fde047;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 36px rgba(250, 204, 21, 0.55);
+            color: #0F172A;
+        }
+
+        .btn-hero-secondary {
+            background: transparent;
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 10px 28px;
+            border-radius: 50px;
+            border: 2px solid var(--accent-color);
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-hero-secondary:hover {
+            background: rgba(250, 204, 21, 0.1);
+            transform: translateY(-2px);
+            color: var(--accent-color);
+        }
+
+        .hero-image-wrapper {
+            max-width: 320px;
+            margin: 0 auto;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 80px rgba(250, 204, 21, 0.1);
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        /* Fade-in-up animation */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---------- GAME SLIDER SECTION ---------- */
+        .game-slider-section {
+            background: var(--secondary-bg);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .game-slider-section .section-title {
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        .swiper {
+            width: 100%;
+            padding: 20px 0 40px;
+        }
+
+        .swiper-slide {
+            width: auto;
+            flex-shrink: 0;
+            transition: transform 0.35s ease;
+        }
+
+        .swiper-slide img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 16px;
+            transition: all 0.35s ease;
+            border: 2px solid transparent;
+        }
+
+        .swiper-slide-active img {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 30px rgba(250, 204, 21, 0.25);
+            transform: scale(1.06);
+        }
+
+        .swiper-pagination-bullet {
+            background: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--accent-color);
+            opacity: 1;
+        }
+
+        /* ---------- HOW IT WORKS ---------- */
+        .how-it-works-section {
+            padding: 70px 20px;
+            text-align: center;
+            background: var(--primary-bg);
+        }
+
+        .how-it-works-section .section-title {
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            letter-spacing: -0.5px;
+        }
+
+        .step-card {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px 28px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            height: 100%;
+            text-align: center;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-color);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .step-card .step-number {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 5rem;
+            font-weight: 800;
+            color: rgba(250, 204, 21, 0.05);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .step-card .step-icon {
+            font-size: 2.8rem;
+            color: var(--accent-color);
+            margin-bottom: 18px;
+        }
+
+        .step-card h4 {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* ---------- FEATURES SECTION ---------- */
+        .features-section {
+            padding: 70px 20px;
+            background: var(--secondary-bg);
+            text-align: center;
+        }
+
+        .features-section .section-title {
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            letter-spacing: -0.5px;
+        }
+
+        .feature-item {
+            background: var(--primary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 32px 24px;
+            transition: all 0.35s ease;
+            height: 100%;
+            text-align: left;
+        }
+
+        .feature-item:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .feature-item .feature-icon {
+            font-size: 2.6rem;
+            color: var(--accent-color);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .feature-item h5 {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .feature-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* ---------- FAQ SECTION ---------- */
+        .faq-section {
+            padding: 70px 20px;
+            background: var(--primary-bg);
+        }
+
+        .faq-section .section-title {
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .accordion-item {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px !important;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            background: transparent;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 18px 22px;
+            box-shadow: none !important;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: rgba(250, 204, 21, 0.05);
+            color: var(--accent-color);
+            box-shadow: none;
+        }
+
+        .accordion-button::after {
+            filter: invert(80%);
+        }
+
+        .accordion-button:not(.collapsed)::after {
+            filter: invert(60%) sepia(100%) saturate(800%) hue-rotate(350deg);
+        }
+
+        .accordion-body {
+            color: var(--text-secondary);
+            padding: 16px 22px 22px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer-section {
+            background: var(--secondary-bg);
+            padding: 40px 20px 30px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-section .footer-brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .footer-section .footer-disclaimer {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            max-width: 550px;
+            margin: 0 auto 16px;
+            line-height: 1.6;
+        }
+
+        .footer-section .footer-copy {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* ---------- STICKY MOBILE DOWNLOAD BAR ---------- */
+        .sticky-mobile-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1060;
+            background: var(--secondary-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 10px 16px;
+            box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .sticky-mobile-bar .btn-mobile-download {
+            display: block;
+            width: 100%;
+            background: var(--accent-color);
+            color: #0F172A;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px;
+            border-radius: 50px;
+            border: none;
+            text-align: center;
+            letter-spacing: 0.4px;
+            box-shadow: 0 4px 18px rgba(250, 204, 21, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .sticky-mobile-bar .btn-mobile-download:hover {
+            background: #fde047;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(250, 204, 21, 0.55);
+            color: #0F172A;
+        }
+
+        @media (max-width: 991.98px) {
+            .sticky-mobile-bar {
+                display: block;
+            }
+            body {
+                padding-bottom: 80px;
+            }
+        }
+
+        /* ---------- MODAL STYLING ---------- */
+        .modal-content {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            color: var(--text-primary);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 24px;
+        }
+
+        .modal-header .modal-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .modal-body {
+            padding: 24px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .modal-body h5 {
+            color: var(--text-primary);
+            font-weight: 700;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        .modal-body h5:first-of-type {
+            margin-top: 0;
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--border-color);
+            padding: 16px 24px;
+        }
+
+        .btn-close {
+            filter: invert(80%);
+        }
+
+        .text-accent {
+            color: var(--accent-color) !important;
+        }
+
+        .fw-bold {
+            font-weight: 700 !important;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 767.98px) {
+            .hero-section {
+                padding: 40px 16px 40px;
+            }
+            .hero-image-wrapper {
+                max-width: 240px;
+            }
+            .step-card {
+                padding: 28px 18px 22px;
+            }
+            .step-card .step-number {
+                font-size: 3.5rem;
+                top: 4px;
+                right: 12px;
+            }
+            .feature-item {
+                text-align: center;
+            }
+            .feature-item .feature-icon {
+                margin-left: auto;
+                margin-right: auto;
+                display: block;
+            }
+            .game-slider-section,
+            .how-it-works-section,
+            .features-section,
+            .faq-section {
+                padding: 40px 14px;
+            }
+            .section-title {
+                font-size: 1.6rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://i.ibb.co/7NtxbZJh/file-00000000deb472079968b844d0cf0f74.png"
+                alt="ArenaX Logo"
+                loading="eager"
+                onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2242%22 height=%2242%22%3E%3Crect fill=%22%23FACC15%22 width=%2242%22 height=%2242%22 rx=%2221%22/%3E%3Ctext x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%230F172A%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2216%22%3EAX%3C/text%3E%3C/svg%3E';">
+                ArenaX
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+            aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-lg-center">
+                <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#how-it-works">How to Play</a></li>
+                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                    aria-expanded="false">More</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#faq">FAQ</a></li>
+                        <li><hr class="dropdown-divider" style="border-color:var(--border-color);"></li>
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a></li>
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms & Conditions</a></li>
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#fairPlayModal">Fair Play Policy</a></li>
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#refundModal">Refund & Cancellation</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <a href="https://www.mediafire.com/file/zdyhaev7mi2okgw/ArenaX_1.0.0.apk/file"
+            class="btn btn-download-nav d-none d-lg-inline-block"
+            target="_blank"
+            rel="noopener noreferrer">
+            <i class="bi bi-download me-2"></i>Download App
+        </a>
+    </div>
+</div>
+</nav>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section class="hero-section" id="home">
+    <div class="container">
+        <h1 class="hero-headline fade-in-up">
+            India's Ultimate <span class="highlight">Esports Arena</span> is Here
+        </h1>
+        <p class="hero-lead fade-in-up">
+            Compete in thrilling tournaments, showcase your skills, and win real rewards. ArenaX brings the
+            ultimate competitive gaming experience right to your fingertips.
+        </p>
+        <div class="hero-buttons fade-in-up">
+            <a href="https://www.mediafire.com/file/zdyhaev7mi2okgw/ArenaX_1.0.0.apk/file"
+            class="btn-hero-primary"
+            target="_blank"
+            rel="noopener noreferrer">
+            <i class="bi bi-download me-2"></i>Download & Start Playing
+        </a>
+        <a href="https://www.mediafire.com/file/zdyhaev7mi2okgw/ArenaX_1.0.0.apk/file"
+        class="btn-hero-secondary"
+        target="_blank"
+        rel="noopener noreferrer">
+        <i class="bi bi-gift-fill me-2"></i>Get ₹10 FREE on Signup!
+    </a>
+</div>
+<div class="hero-image-wrapper fade-in-up">
+    <img src="https://i.ibb.co/7NtxbZJh/file-00000000deb472079968b844d0cf0f74.png"
+    alt="ArenaX Hero"
+    loading="eager"
+    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22%3E%3Crect fill=%22%231E293B%22 width=%22320%22 height=%22320%22 rx=%2224%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23FACC15%22 font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2248%22%3EAX%3C/text%3E%3C/svg%3E';">
+</div>
+</div>
+</section>
+
+<!-- ==================== GAME SLIDER SECTION ==================== -->
+<section class="game-slider-section" id="games">
+    <div class="container">
+        <h2 class="section-title">Tournaments for Your Favorite Games</h2>
+        <div class="swiper gameSwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="https://www.gamerji.com/img/games/BGMI.png"
+                    alt="BGMI"
+                    loading="lazy"
+                    onerror="this.style.background='%231E293B'; this.style.minWidth='180px'; this.style.minHeight='180px';">
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://www.gamerji.com/img/games/FFM.png"
+                    alt="Free Fire Max"
+                    loading="lazy"
+                    onerror="this.style.background='%231E293B'; this.style.minWidth='180px'; this.style.minHeight='180px';">
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://www.gamerji.com/img/games/Pubg_New_State.png"
+                    alt="PUBG New State"
+                    loading="lazy"
+                    onerror="this.style.background='%231E293B'; this.style.minWidth='180px'; this.style.minHeight='180px';">
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== HOW IT WORKS SECTION ==================== -->
+<section class="how-it-works-section" id="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="row g-4">
+            <div class="col-md-4 fade-in-up">
+                <div class="step-card">
+                    <span class="step-number">01</span>
+                    <div class="step-icon"><i class="bi bi-download"></i></div>
+                    <h4>Download & Register</h4>
+                    <p>Download ArenaX, create your profile in seconds, and verify your account to get started instantly.</p>
+                </div>
+            </div>
+            <div class="col-md-4 fade-in-up">
+                <div class="step-card">
+                    <span class="step-number">02</span>
+                    <div class="step-icon"><i class="bi bi-trophy-fill"></i></div>
+                    <h4>Join a Tournament</h4>
+                    <p>Browse through a wide range of tournaments, pick your favorite game, and join the competition.</p>
+                </div>
+            </div>
+            <div class="col-md-4 fade-in-up">
+                <div class="step-card">
+                    <span class="step-number">03</span>
+                    <div class="step-icon"><i class="bi bi-cash-stack"></i></div>
+                    <h4>Play, Win & Withdraw</h4>
+                    <p>Showcase your skills, win matches, climb the leaderboard, and withdraw your winnings instantly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FEATURES SECTION ==================== -->
+<section class="features-section" id="features">
+    <div class="container">
+        <h2 class="section-title">Why Choose ArenaX?</h2>
+        <div class="row g-4">
+            <div class="col-md-6 fade-in-up">
+                <div class="feature-item">
+                    <span class="feature-icon"><i class="bi bi-shield-check"></i></span>
+                    <h5>100% Secure & Fair Play</h5>
+                    <p>We use advanced anti-cheat systems and secure servers to ensure every match is fair and every transaction is protected with bank-grade encryption.</p>
+                </div>
+            </div>
+            <div class="col-md-6 fade-in-up">
+                <div class="feature-item">
+                    <span class="feature-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+                    <h5>Instant Withdrawals</h5>
+                    <p>No waiting, no hassle. Withdraw your winnings directly to your UPI, bank account, or Paytm wallet within minutes of your victory.</p>
+                </div>
+            </div>
+            <div class="col-md-6 fade-in-up">
+                <div class="feature-item">
+                    <span class="feature-icon"><i class="bi bi-people-fill"></i></span>
+                    <h5>Generous Referral Program</h5>
+                    <p>Invite your friends and earn exciting bonuses. Get rewarded every time a friend joins and plays their first tournament on ArenaX.</p>
+                </div>
+            </div>
+            <div class="col-md-6 fade-in-up">
+                <div class="feature-item">
+                    <span class="feature-icon"><i class="bi bi-headset"></i></span>
+                    <h5>24/7 Customer Support</h5>
+                    <p>Our dedicated support team is available round-the-clock via chat, email, and phone to assist you with any queries or issues.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FAQ SECTION ==================== -->
+<section class="faq-section" id="faq">
+    <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="faqHeading1">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1">
+                    Is ArenaX legal in India?
+                </button>
+            </h3>
+            <div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1"
+            data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+                Yes, <span class="text-accent fw-bold">ArenaX</span> operates in full compliance with Indian
+                laws. Our platform hosts skill-based gaming tournaments, which are recognized as legal
+                activities in most Indian states. We strictly adhere to all applicable regulations and
+                encourage responsible gaming. Please check your local state laws before participating.
+            </div>
+        </div>
+    </div>
+    <div class="accordion-item">
+        <h3 class="accordion-header" id="faqHeading2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
+            How do withdrawals work on ArenaX?
+        </button>
+    </h3>
+    <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2"
+    data-bs-parent="#faqAccordion">
+    <div class="accordion-body">
+        Withdrawals on <span class="text-accent fw-bold">ArenaX</span> are instant and hassle-free.
+        Once you win a tournament, your earnings are credited to your ArenaX wallet. You can withdraw
+        directly to your UPI-linked bank account, Paytm wallet, or any supported payment method. The
+        minimum withdrawal amount is ₹50, and most withdrawals are processed within minutes.
+    </div>
+</div>
+</div>
+<div class="accordion-item">
+    <h3 class="accordion-header" id="faqHeading3">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+        data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">
+        Are there free tournaments available?
+    </button>
+</h3>
+<div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3"
+data-bs-parent="#faqAccordion">
+<div class="accordion-body">
+    Absolutely! <span class="text-accent fw-bold">ArenaX</span> regularly hosts free-entry
+    tournaments with real cash prizes. These are perfect for beginners who want to experience the
+    thrill of competitive gaming without any financial commitment. Keep an eye on the "Free
+    Tournaments" section in the app for upcoming events.
+</div>
+</div>
+</div>
+<div class="accordion-item">
+    <h3 class="accordion-header" id="faqHeading4">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+        data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">
+        How secure is my personal data?
+    </button>
+</h3>
+<div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4"
+data-bs-parent="#faqAccordion">
+<div class="accordion-body">
+    At <span class="text-accent fw-bold">ArenaX</span>, data security is our top priority. We
+    employ industry-standard encryption protocols (AES-256) to protect your personal and financial
+    information. Our servers are regularly audited, and we never share your data with third parties
+    without your explicit consent.
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer-section">
+    <div class="container">
+        <div class="footer-brand">ArenaX</div>
+        <p class="footer-disclaimer">
+            ArenaX is a skill-based esports tournament platform. Participation is subject to applicable
+            laws in your region. Please play responsibly. This platform is intended for users aged 18 and above.
+        </p>
+        <p class="footer-copy">&copy; 2026 ArenaX. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- ==================== STICKY MOBILE DOWNLOAD BAR ==================== -->
+<div class="sticky-mobile-bar">
+    <a href="https://www.mediafire.com/file/zdyhaev7mi2okgw/ArenaX_1.0.0.apk/file"
+    class="btn-mobile-download"
+    target="_blank"
+    rel="noopener noreferrer">
+    <i class="bi bi-download me-2"></i>Download & Get ₹10 Bonus
+</a>
+</div>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Privacy Policy Modal -->
+<div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="privacyModalLabel">Privacy Policy</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Last Updated:</strong> June 2026</p>
+                <h5>1. Introduction</h5>
+                <p>
+                    Welcome to <span class="text-accent fw-bold">ArenaX</span>. Your privacy is of utmost importance
+                    to us. This Privacy Policy explains how we collect, use, disclose, and safeguard your
+                    information when you use our mobile application and services. By accessing or using
+                    <span class="text-accent fw-bold">ArenaX</span>, you consent to the practices described
+                    in this policy.
+                </p>
+                <h5>2. Information We Collect</h5>
+                <p>
+                    We may collect personal information such as your name, email address, phone number, date of
+                    birth, and payment details when you register on <span class="text-accent fw-bold">ArenaX</span>.
+                    Additionally, we collect gameplay data, device information, IP address, and usage analytics
+                    to improve our services and ensure fair play.
+                </p>
+                <h5>3. How We Use Your Information</h5>
+                <p>
+                    Your information is used to create and manage your <span class="text-accent fw-bold">ArenaX</span>
+                    account, process tournament entries and withdrawals, communicate important updates, provide
+                    customer support, and enhance your overall gaming experience. We may also use anonymized data
+                    for research and marketing purposes.
+                </p>
+                <h5>4. Data Security</h5>
+                <p>
+                    <span class="text-accent fw-bold">ArenaX</span> implements robust security measures including
+                    AES-256 encryption, secure socket layer (SSL) technology, and regular vulnerability assessments
+                    to protect your personal data from unauthorized access, alteration, or disclosure.
+                </p>
+                <h5>5. Third-Party Sharing</h5>
+                <p>
+                    We do not sell your personal information. We may share data with trusted third-party service
+                    providers for payment processing, analytics, and customer support, strictly under contractual
+                    obligations to maintain confidentiality and security.
+                </p>
+                <h5>6. Your Rights</h5>
+                <p>
+                    You have the right to access, update, or delete your personal information held by
+                    <span class="text-accent fw-bold">ArenaX</span>. To exercise these rights, please contact
+                    our support team. We will respond to your request within 30 business days.
+                </p>
+                <h5>7. Contact Us</h5>
+                <p>
+                    If you have any questions about this Privacy Policy, please reach out to us at
+                    <strong>privacy@arenax.com</strong>.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms & Conditions Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="termsModalLabel">Terms & Conditions</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Last Updated:</strong> June 2026</p>
+                <h5>1. Acceptance of Terms</h5>
+                <p>
+                    By downloading, installing, or using <span class="text-accent fw-bold">ArenaX</span>, you
+                    agree to be bound by these Terms & Conditions. If you do not agree, please refrain from
+                    using the application.
+                </p>
+                <h5>2. Eligibility</h5>
+                <p>
+                    You must be at least 18 years of age to use <span class="text-accent fw-bold">ArenaX</span>.
+                    Participation in paid tournaments may be subject to additional restrictions based on your
+                    state of residence within India. It is your responsibility to ensure compliance with local laws.
+                </p>
+                <h5>3. User Accounts</h5>
+                <p>
+                    You are responsible for maintaining the confidentiality of your
+                    <span class="text-accent fw-bold">ArenaX</span> account credentials. Any activity under
+                    your account is your sole responsibility. We reserve the right to suspend or terminate
+                    accounts for any violation of these terms.
+                </p>
+                <h5>4. Tournaments & Prizes</h5>
+                <p>
+                    All tournaments on <span class="text-accent fw-bold">ArenaX</span> are skill-based.
+                    Winners are determined solely by their in-game performance. Prize distributions are subject
+                    to successful verification and compliance with our Fair Play Policy.
+                </p>
+                <h5>5. Payments & Withdrawals</h5>
+                <p>
+                    All deposits and withdrawals are processed through secure payment gateways.
+                    <span class="text-accent fw-bold">ArenaX</span> reserves the right to withhold withdrawals
+                    if fraudulent activity is suspected. Withdrawal limits and processing times may vary.
+                </p>
+                <h5>6. Limitation of Liability</h5>
+                <p>
+                    <span class="text-accent fw-bold">ArenaX</span> shall not be liable for any indirect,
+                    incidental, or consequential damages arising from the use of our platform. We do not
+                    guarantee uninterrupted service and are not responsible for technical issues beyond our control.
+                </p>
+                <h5>7. Changes to Terms</h5>
+                <p>
+                    We may update these Terms & Conditions at any time. Continued use of
+                    <span class="text-accent fw-bold">ArenaX</span> after changes constitutes acceptance
+                    of the revised terms.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Fair Play Policy Modal -->
+<div class="modal fade" id="fairPlayModal" tabindex="-1" aria-labelledby="fairPlayModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="fairPlayModalLabel">Fair Play Policy</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Last Updated:</strong> June 2026</p>
+                <h5>1. Our Commitment</h5>
+                <p>
+                    <span class="text-accent fw-bold">ArenaX</span> is built on the foundation of integrity
+                    and fair competition. We are committed to providing a level playing field for all
+                    participants, free from cheating, exploitation, or unfair advantages.
+                </p>
+                <h5>2. Prohibited Conduct</h5>
+                <p>
+                    The following actions are strictly prohibited on <span class="text-accent fw-bold">ArenaX</span>:
+                    using hacks, mods, or cheat software; teaming or colluding with opponents; account sharing;
+                    exploiting bugs or glitches; and any form of match-fixing or intentional throwing of games.
+                </p>
+                <h5>3. Detection & Monitoring</h5>
+                <p>
+                    We employ advanced anti-cheat algorithms, real-time monitoring systems, and manual review
+                    processes to detect suspicious activity. All gameplay data is analyzed to identify patterns
+                    indicative of unfair play.
+                </p>
+                <h5>4. Penalties</h5>
+                <p>
+                    Violations of the Fair Play Policy may result in immediate disqualification from ongoing
+                    tournaments, forfeiture of prizes, temporary suspension, or permanent banning of your
+                    <span class="text-accent fw-bold">ArenaX</span> account. Repeat offenders will face
+                    the strictest sanctions.
+                </p>
+                <h5>5. Reporting</h5>
+                <p>
+                    If you suspect unfair play, you can report it directly through the
+                    <span class="text-accent fw-bold">ArenaX</span> app. Our team investigates every report
+                    thoroughly and takes appropriate action.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Refund & Cancellation Policy Modal -->
+<div class="modal fade" id="refundModal" tabindex="-1" aria-labelledby="refundModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="refundModalLabel">Refund & Cancellation Policy</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Last Updated:</strong> June 2026</p>
+                <h5>1. General Policy</h5>
+                <p>
+                    At <span class="text-accent fw-bold">ArenaX</span>, we strive to ensure a transparent
+                    and fair refund process. This policy outlines the conditions under which refunds and
+                    cancellations are processed for tournament entry fees and deposits.
+                </p>
+                <h5>2. Tournament Cancellation by ArenaX</h5>
+                <p>
+                    If <span class="text-accent fw-bold">ArenaX</span> cancels a tournament for any reason
+                    (e.g., technical issues, insufficient participants), all registered players will receive
+                    a full refund of their entry fee credited back to their ArenaX wallet within 24 hours.
+                </p>
+                <h5>3. Player-Initiated Cancellation</h5>
+                <p>
+                    Players may cancel their tournament registration and request a refund up to 30 minutes
+                    before the scheduled start time. Once a tournament has commenced, entry fees are
+                    non-refundable unless the cancellation is due to a verified technical fault on
+                    <span class="text-accent fw-bold">ArenaX</span>'s side.
+                </p>
+                <h5>4. Deposit Refunds</h5>
+                <p>
+                    Deposits made to your <span class="text-accent fw-bold">ArenaX</span> wallet can be
+                    refunded to the original payment source within 7 days of the transaction, provided no
+                    tournament entries have been purchased using those funds. A small processing fee may apply.
+                </p>
+                <h5>5. Dispute Resolution</h5>
+                <p>
+                    If you believe you are entitled to a refund that has not been processed, please contact
+                    our support team at <strong>support@arenax.com</strong>. We will review your case and
+                    respond within 5 business days.
+                </p>
+                <h5>6. No Double Refunds</h5>
+                <p>
+                    <span class="text-accent fw-bold">ArenaX</span> reserves the right to deny refund
+                    requests if there is evidence of abuse, fraud, or duplicate claims. Our decision in
+                    such matters shall be final and binding.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== SCRIPTS ==================== -->
+<!-- Bootstrap JS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<!-- Swiper.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js">
+</script>
+
+<script>
+    (function() {
+        // ---------- Initialize Swiper ----------
+        const swiper = new Swiper('.gameSwiper', {
+            slidesPerView: 'auto',
+            centeredSlides: true,
+            loop: true,
+            autoplay: {
+                delay: 2200,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            speed: 600,
+            spaceBetween: 20,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                320: { spaceBetween: 10 },
+                768: { spaceBetween: 24 },
+                1024: { spaceBetween: 30 },
+            },
+        });
+
+        // ---------- Fade-in-up on scroll (Intersection Observer) ----------
+        const fadeElements = document.querySelectorAll('.fade-in-up');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -40px 0px',
+            threshold: 0.12,
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // ---------- Smooth scroll for nav links pointing to hash sections ----------
+        document.querySelectorAll('.navbar .nav-link[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.length > 1) {
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        // Close mobile navbar collapse
+                        const navbarCollapse = document.getElementById('navbarMain');
+                        if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                            const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                            if (bsCollapse) bsCollapse.hide();
+                        }
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Also handle dropdown "FAQ" link
+        document.querySelectorAll('.dropdown-item[href="#faq"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const navbarCollapse = document.getElementById('navbarMain');
+                if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                    const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                    if (bsCollapse) bsCollapse.hide();
+                }
+                const faqEl = document.getElementById('faq');
+                if (faqEl) faqEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ---------- Active nav link update on scroll ----------
+        const sections = document.querySelectorAll('section[id]');
+        const navLinksAll = document.querySelectorAll('.navbar .nav-link:not(.dropdown-toggle)');
+
+        function updateActiveNav() {
+            let currentId = '';
+            const scrollPos = window.scrollY + 100;
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    currentId = section.getAttribute('id');
+                }
+            });
+            navLinksAll.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentId) {
+                    link.classList.add('active');
+                }
+            });
+            // Home active if near top
+            if (window.scrollY < 200) {
+                navLinksAll.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#home') link.classList.add('active');
+                });
+            }
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+
+        console.log('🏆 ArenaX Landing Page Ready — India\'s Ultimate Esports Arena!');
+    })();
+</script>
+</body>
+</html>
